@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: optimus-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Native execution mode - much faster, no nested Docker!
+  # Automatically scales workers based on CPU cores (minimum 4)
+  worker:
+    build:
+      context: ./rust-worker
+      dockerfile: Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - REDIS_URL=redis://redis:6379
+      - WORKER_ID=worker-${WORKER_ID:-1}
+      - RUST_LOG=info
+      # Native execution settings (FAST MODE!)
+      - USE_NATIVE_EXECUTION=true
+      - AUTO_SCALE_WORKERS=true
+      - MIN_WORKERS=4
+      # Legacy Docker settings (only used if USE_NATIVE_EXECUTION=false)
+      - POOL_SIZE=3
+      - DOCKER_IMAGE=java-sandbox:latest
+    # Only needed if using legacy Docker mode
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '4'  # Increased for better parallelism
+          memory: 4G  # Increased for multiple workers
+
+volumes:
+  redis-data:

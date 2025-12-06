@@ -1,0 +1,27 @@
+# Optimus - Java Code Execution Agent
+
+/target/
+/rust-worker/target/
+**/*.rs.bk
+*.pdb
+
+# Temp files
+/rust-worker/.env
+*.log
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+.dockerignore
+
+# Cap'n Proto generated
+*_capnp.rs

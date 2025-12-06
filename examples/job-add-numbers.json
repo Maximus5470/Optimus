@@ -1,0 +1,25 @@
+{
+    "job_id": "test-add-numbers",
+    "source_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(a + b);\n        sc.close();\n    }\n}",
+    "test_cases": [
+        {
+            "input": "5 3",
+            "expected_output": "8",
+            "time_limit": null
+        },
+        {
+            "input": "10 20",
+            "expected_output": "30",
+            "time_limit": null
+        },
+        {
+            "input": "100 200",
+            "expected_output": "300",
+            "time_limit": null
+        }
+    ],
+    "global_time_limit": 5000,
+    "memory_limit": 256,
+    "cpu_limit": 50,
+    "class_name": "Main"
+}

@@ -1,0 +1,11 @@
+{
+    "name": "optimus-scripts",
+    "version": "1.0.0",
+    "description": "Utility scripts for Optimus",
+    "scripts": {
+        "submit": "node submit-job.js"
+    },
+    "dependencies": {
+        "ioredis": "^5.3.2"
+    }
+}

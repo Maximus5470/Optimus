@@ -1,0 +1,69 @@
+[package]
+name = "java-executor-agent"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Secure Java code execution worker using Docker and Redis"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = "0.7"
+
+# Redis client
+redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# Cap'n Proto
+capnp = "0.18"
+capnpc = "0.18"
+
+# Docker interaction
+bollard = "0.16"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Configuration
+config = "0.14"
+dotenv = "0.15"
+
+# Utilities
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = "0.4"
+bytes = "1.5"
+tempfile = "3.8"
+num_cpus = "1.16"
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+
+[build-dependencies]
+capnpc = "0.18"
+
+[dev-dependencies]
+mockall = "0.12"
+criterion = "0.5"
+
+[[bin]]
+name = "worker"
+path = "src/main.rs"
+
+[[bin]]
+name = "load_test"
+path = "src/bin/load_test.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
